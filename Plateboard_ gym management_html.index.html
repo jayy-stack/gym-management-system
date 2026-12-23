@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plateboard: gym management</title>
+<meta name="claude:search" content="Working gym management app called Plateboard. Add and edit members, check them in and out, renew memberships, book classes with capacity limits, track sales leads, sell shop items with stock counts, and track payments and monthly revenue. Data is kept in this browser. Looks like a rubber gym floor with colour-coded weight plates. Built by developer Jai Kholambe. Similar to Mindbody or Glofox.">
+<meta name="description" content="Plateboard is a gym management app to manage members, check-ins, classes and payments. Designed and developed by Jai Kholambe.">
+<meta name="author" content="Jai Kholambe">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Plateboard: gym management">
+<meta property="og:description" content="Manage members, check-ins, classes and payments from one board. Built by Jai Kholambe.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Plateboard","applicationCategory":"BusinessApplication","description":"Gym management app for members, check-ins, classes and payments.","author":{"@type":"Person","name":"Jai Kholambe"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6e8ea;--surface:#f6f7f8;--ink:#171c24;--muted:#566070;--line:#c5cad1;--red:#d6342c;--blue:#2450d6;--yellow:#e8b400;--green:#1f9d55;--btn:#171c24;--btnink:#f6f7f8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181e;--surface:#1d232c;--ink:#eceff3;--muted:#9aa5b5;--line:#323b48;--blue:#6f8cff;--red:#ff6a60;--yellow:#f2c230;--green:#3cc47b;--btn:#eceff3;--btnink:#14181e}}
+:root[data-theme="dark"]{--bg:#14181e;--surface:#1d232c;--ink:#eceff3;--muted:#9aa5b5;--line:#323b48;--blue:#6f8cff;--red:#ff6a60;--yellow:#f2c230;--green:#3cc47b;--btn:#eceff3;--btnink:#14181e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;margin:0;line-height:1}
+h2{font-size:2.4rem;font-weight:900}h3{font-size:1.3rem;font-weight:800}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:16px 0 6px}
+.logo{font:900 1.8rem "Big Shoulders Display",Impact,sans-serif;display:flex;gap:10px;align-items:center}
+.plates{display:flex;gap:3px}.plates i{width:8px;height:26px;border-radius:2px;display:block}
+nav{display:flex;gap:6px;border-bottom:2px solid var(--ink);margin-top:8px;overflow-x:auto}
+nav button{font:600 1rem "IBM Plex Sans";background:none;border:0;color:var(--muted);padding:10px 16px;cursor:pointer;border-bottom:6px solid transparent;margin-bottom:-2px}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--c)}
+main{padding:22px 0 50px}
+footer{border-top:2px solid var(--ink);padding:22px 0 34px;color:var(--muted);font-size:.95rem}footer b{color:var(--ink)}
+button,input,select{font:inherit;color:var(--ink)}
+.btn{background:var(--btn);color:var(--btnink);border:2px solid var(--btn);padding:9px 16px;border-radius:4px;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.sm{padding:4px 10px;font-size:.85rem}.btn.bad{border-color:var(--red);color:var(--red);background:transparent}.btn.bad.sure{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,select{background:var(--surface);border:2px solid var(--line);border-radius:4px;padding:8px 10px;width:100%}
+label{display:block;font-weight:500;font-size:.9rem;margin:10px 0 4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 22px}
+.stat{background:var(--surface);border-left:10px solid var(--c);padding:14px 16px;border-radius:0 4px 4px 0}
+.stat b{display:block;font:900 2.6rem/1 "Big Shoulders Display",Impact,sans-serif}.stat span{color:var(--muted);font-size:.9rem}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:6px;padding:16px;margin-bottom:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bar{height:14px;background:var(--bg);border-radius:3px;overflow:hidden;display:flex;margin:10px 0}
+.bar div{height:100%}
+.tools{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}.tools input{flex:1;min-width:180px}.tools select{width:auto}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:640px}
+th{text-align:left;font-size:.85rem;color:var(--muted);font-weight:500;padding:8px;border-bottom:2px solid var(--ink)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}td small{color:var(--muted);display:block}
+td.act{white-space:nowrap;text-align:right}td.act .btn{margin-left:4px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.8rem;font-weight:600;border:2px solid var(--c);color:var(--c)}
+.list{list-style:none;margin:8px 0 0;padding:0}.list li{padding:7px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.muted{color:var(--muted)}.cls{border-left:10px solid var(--c);border-radius:0 4px 4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{background:var(--bg);border-radius:99px;padding:3px 6px 3px 11px;font-size:.88rem}
+.chip button{background:none;border:0;cursor:pointer;color:var(--muted);font-size:1rem}
+.row{display:flex;gap:8px}.row select{flex:1}
+#msg{min-height:1.6em;color:var(--muted);font-weight:500;margin:0 0 10px}
+dialog{border:2px solid var(--ink);border-radius:6px;background:var(--surface);color:var(--ink);padding:20px;width:min(420px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.5)}.dlgbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo"><span class="plates" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--yellow)"></i></span>Plateboard</div>
+<button class="btn alt sm" data-a="reset">Reset demo data</button></header>
+<nav role="tablist" id="tabs"></nav>
+<main><p id="msg" aria-live="polite"></p><div id="view"></div></main>
+</div>
+<footer><div class="wrap">Plateboard gym management. Designed and developed by <b>Jai Kholambe</b>.</div></footer>
+<dialog id="dlg"></dialog>
+<script>
+(function(){
+var K="plateboard-app-v1",CAP=80,TABS=[["dash","Dashboard","var(--green)"],["mem","Members","var(--red)"],["cls","Classes","var(--blue)"],["lead","Leads","var(--blue)"],["shop","Shop","var(--green)"],["pay","Payments","var(--yellow)"]];
+var PL={M:{n:"Monthly",p:1500,d:30},Q:{n:"Quarterly",p:4000,d:90},A:{n:"Annual",p:14000,d:365}};
+var S,tab="dash",q="",flt="all",armed=null;
+function iso(d){return d.toISOString().slice(0,10)}
+function add(s,n){var d=new Date(s+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return iso(d)}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function h(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function inr(n){return "₹"+n.toLocaleString("en-IN")}
+function uid(){return Math.random().toString(36).slice(2,9)}
+function seed(){
+  var t=today(),L=[["Aarav Mehta","98200 11122","M",-12],["Priya Nair","98190 22211","A",-200],["Rohan Patil","99300 33344","Q",-60],["Meera Iyer","97020 44455","M",-35],["Kabir Shah","98670 55566","M",-25],["Sneha Kulkarni","90290 66677","Q",-85],["Vikram Rao","98330 77788","A",-30],["Ananya Das","99870 88899","M",-5]];
+  var m=[],p=[];
+  L.forEach(function(x,i){var id="m"+i,st=add(t,x[3]),en=add(st,PL[x[2]].d);m.push({id:id,name:x[0],phone:x[1],plan:x[2],start:st,end:en,inside:i<3});p.push({id:uid(),mid:id,amt:PL[x[2]].p,date:st,plan:x[2]})});
+  return{m:m,p:p,c:[{id:"c1",t:"Strength Basics",time:"6:30 pm",cap:8,b:["m0","m2"],col:"var(--red)"},{id:"c2",t:"Mobility Flow",time:"7:30 pm",cap:12,b:["m1"],col:"var(--blue)"},{id:"c3",t:"Spin 45",time:"8:15 pm",cap:3,b:["m0","m4","m7"],col:"var(--yellow)"}],log:["Demo data loaded."],l:seedL(),pr:seedP()};
+}
+function seedL(){return[{id:"l1",name:"Nisha Verma",phone:"98765 43210",st:"new"},{id:"l2",name:"Arjun Pillai",phone:"97654 32109",st:"trial"}]}
+function seedP(){return[{id:"p1",n:"Protein shake",pr:150,q:20},{id:"p2",n:"Day pass",pr:300,q:99},{id:"p3",n:"Water bottle",pr:60,q:35},{id:"p4",n:"Gym towel",pr:250,q:10}]}
+function load(){var s;try{var r=localStorage.getItem(K);if(r)s=JSON.parse(r)}catch(e){}s=s||seed();s.l=s.l||seedL();s.pr=s.pr||seedP();return s}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function say(t){document.getElementById("msg").textContent=t}
+function note(t){S.log.unshift(t);S.log=S.log.slice(0,8)}
+function mem(id){return S.m.filter(function(x){return x.id===id})[0]}
+function status(m){var t=today();if(m.end<t)return["Expired","var(--red)"];if(m.end<=add(t,7))return["Expiring","var(--yellow)"];return["Active","var(--green)"]}
+function inside(){return S.m.filter(function(x){return x.inside}).length}
+function pay(m){S.p.push({id:uid(),mid:m.id,amt:PL[m.plan].p,date:today(),plan:m.plan})}
+function renew(m){var base=m.end>today()?m.end:today();m.end=add(base,PL[m.plan].d);pay(m);note("Renewed "+m.name+" ("+PL[m.plan].n+").");say(m.name+" renewed until "+m.end+". Payment recorded.")}
+
+function dash(){
+  var t=today(),act=S.m.filter(function(x){return x.end>=t}),ins=inside(),mo=t.slice(0,7);
+  var rev=S.p.filter(function(x){return x.date.slice(0,7)===mo}).reduce(function(a,x){return a+x.amt},0);
+  var exp=S.m.filter(function(x){return x.end<=add(t,7)}).sort(function(a,b){return a.end<b.end?-1:1});
+  var pc=Math.min(ins/CAP*100,100);
+  return '<div class="stats"><div class="stat" style="--c:var(--green)"><b>'+act.length+'</b><span>Active members</span></div><div class="stat" style="--c:var(--blue)"><b>'+ins+'</b><span>Inside now (limit '+CAP+')</span></div><div class="stat" style="--c:var(--yellow)"><b>'+inr(rev)+'</b><span>Collected this month</span></div><div class="stat" style="--c:var(--red)"><b>'+exp.length+'</b><span>Expired or ending in 7 days</span></div></div>'+
+  '<div class="two"><div class="panel"><h3>Floor capacity</h3><div class="bar"><div style="width:'+pc+'%;background:'+(pc>85?"var(--red)":pc>60?"var(--yellow)":"var(--green)")+'"></div></div><p class="muted">'+ins+' of '+CAP+' spots used</p><h3 style="margin-top:18px">Recent activity</h3><ul class="list">'+S.log.map(function(l){return"<li>"+h(l)+"</li>"}).join("")+'</ul></div>'+
+  '<div class="panel"><h3>Needs renewal</h3><ul class="list">'+(exp.length?exp.map(function(m){var s=status(m);return'<li><span>'+h(m.name)+'<small class="muted"> ends '+m.end+'</small></span><span><button class="btn sm alt" data-a="remind" data-id="'+m.id+'">Send reminder</button> <button class="btn sm" data-a="renew" data-id="'+m.id+'">Renew '+inr(PL[m.plan].p)+'</button></span></li>'}).join(""):'<li class="muted">Nobody is due. All memberships are current.</li>')+'</ul></div></div>';
+}
+function rows(){
+  var t=today(),L=S.m.filter(function(m){var s=status(m)[0];return(flt==="all"||(flt==="in"?m.inside:s===flt))&&(m.name+m.phone).toLowerCase().indexOf(q.toLowerCase())>-1});
+  if(!L.length)return'<tr><td colspan="5" class="muted">No members match. Clear the search or add a new member.</td></tr>';
+  return L.map(function(m){var s=status(m);return'<tr><td>'+h(m.name)+'<small>'+h(m.phone)+'</small></td><td>'+PL[m.plan].n+'</td><td>'+m.end+'<small><span class="pill" style="--c:'+s[1]+'">'+s[0]+'</span></small></td><td>'+(m.inside?'<span class="pill" style="--c:var(--blue)">Inside</span>':'<span class="muted">Out</span>')+'</td><td class="act"><button class="btn sm" data-a="toggle" data-id="'+m.id+'">'+(m.inside?"Check out":"Check in")+'</button><button class="btn sm alt" data-a="renew" data-id="'+m.id+'">Renew</button><button class="btn sm alt" data-a="edit" data-id="'+m.id+'">Edit</button><button class="btn sm bad'+(armed===m.id?" sure":"")+'" data-a="del" data-id="'+m.id+'">'+(armed===m.id?"Sure?":"Delete")+'</button></td></tr>'}).join("");
+}
+function members(){
+  return'<div class="tools"><input id="q" placeholder="Search name or phone" aria-label="Search members" value="'+h(q)+'"><select id="flt" aria-label="Filter"><option value="all">All</option><option value="Active">Active</option><option value="Expiring">Expiring</option><option value="Expired">Expired</option><option value="in">Inside now</option></select><button class="btn" data-a="new">Add member</button></div><div class="panel scroll"><table><thead><tr><th>Member</th><th>Plan</th><th>Ends</th><th>Floor</th><th></th></tr></thead><tbody id="tb">'+rows()+'</tbody></table></div>';
+}
+function classes(){
+  var act=S.m.filter(function(m){return m.end>=today()});
+  return'<div class="panel"><h3>Add a class</h3><div class="tools" style="margin:10px 0 0"><input id="ct" placeholder="Class name" aria-label="Class name"><input id="ctm" placeholder="Time, e.g. 6:00 am" aria-label="Time"><input id="cc" type="number" min="1" placeholder="Capacity" aria-label="Capacity" style="max-width:120px"><button class="btn" data-a="addcls">Add class</button></div></div>'+
+  S.c.map(function(c){var left=c.cap-c.b.length,avail=act.filter(function(m){return c.b.indexOf(m.id)<0});
+    return'<div class="panel cls" style="--c:'+c.col+'"><div class="row" style="justify-content:space-between;align-items:baseline"><h3>'+h(c.t)+' <span class="muted" style="font:400 1rem \'IBM Plex Sans\'">'+h(c.time)+'</span></h3><span class="pill" style="--c:'+(left?"var(--green)":"var(--red)")+'">'+(left?left+" of "+c.cap+" spots left":"Full")+'</span></div><div class="chips">'+(c.b.length?c.b.map(function(id){var m=mem(id);return m?'<span class="chip">'+h(m.name)+'<button data-a="unbook" data-c="'+c.id+'" data-id="'+id+'" aria-label="Cancel booking for '+h(m.name)+'">×</button></span>':""}).join(""):'<span class="muted">No bookings yet.</span>')+'</div><div class="row"><select id="s'+c.id+'" aria-label="Member to book">'+(avail.map(function(m){return'<option value="'+m.id+'">'+h(m.name)+'</option>'}).join("")||'<option value="">No members available</option>')+'</select><button class="btn" data-a="book" data-c="'+c.id+'"'+(left?"":" disabled")+'>Book</button><button class="btn bad sm" data-a="delcls" data-c="'+c.id+'">'+(armed===c.id?"Sure?":"Remove")+'</button></div></div>'}).join("");
+}
+function payments(){
+  var t=today(),tot=S.p.reduce(function(a,x){return a+x.amt},0),mo=S.p.filter(function(x){return x.date.slice(0,7)===t.slice(0,7)}).reduce(function(a,x){return a+x.amt},0);
+  var L=S.p.slice().sort(function(a,b){return a.date<b.date?1:-1});
+  return'<div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat" style="--c:var(--yellow)"><b>'+inr(mo)+'</b><span>This month</span></div><div class="stat" style="--c:var(--green)"><b>'+inr(tot)+'</b><span>All time</span></div></div><div class="panel scroll"><table><thead><tr><th>Date</th><th>Member</th><th>Plan</th><th style="text-align:right">Amount</th></tr></thead><tbody>'+(L.length?L.map(function(p){var m=mem(p.mid);return'<tr><td>'+p.date+'</td><td>'+(m?h(m.name):'<span class="muted">Walk-in or removed</span>')+'</td><td>'+(PL[p.plan]?PL[p.plan].n:h(p.plan))+'</td><td style="text-align:right">'+inr(p.amt)+'</td></tr>'}).join(""):'<tr><td colspan="4" class="muted">No payments yet. Add a member or renew one to record a payment.</td></tr>')+'</tbody></table></div>';
+}
+function leads(){var cols=[["new","New enquiries","var(--red)"],["trial","Trial booked","var(--yellow)"]];return'<div class="panel"><h3>Add a lead</h3><div class="tools" style="margin:10px 0 0"><input id="ln" placeholder="Name" aria-label="Lead name"><input id="lp" placeholder="Phone" aria-label="Lead phone"><button class="btn" data-a="addlead">Add lead</button></div></div><div class="two">'+cols.map(function(c){var L=S.l.filter(function(x){return x.st===c[0]});return'<div class="panel cls" style="--c:'+c[2]+'"><h3>'+c[1]+' ('+L.length+')</h3><ul class="list">'+(L.length?L.map(function(x){return'<li><span>'+h(x.name)+'<small class="muted"> '+h(x.phone)+'</small></span><span>'+(x.st==="new"?'<button class="btn sm alt" data-a="trial" data-id="'+x.id+'">Book trial</button> ':'')+'<button class="btn sm" data-a="conv" data-id="'+x.id+'">Join as member</button> <button class="btn sm bad" data-a="dellead" data-id="'+x.id+'" aria-label="Remove lead">×</button></span></li>'}).join(""):'<li class="muted">Nobody here yet.</li>')+'</ul></div>'}).join("")+'</div>'}
+function shop(){var act=S.m.filter(function(m){return m.end>=today()});return'<div class="panel"><h3>Sell an item</h3><p class="muted" style="margin:6px 0 0">Charge a member or record a walk-in sale. Stock goes down automatically.</p><div class="tools" style="margin:10px 0 0"><select id="sp" aria-label="Item">'+S.pr.map(function(p){return'<option value="'+p.id+'"'+(p.q?'':' disabled')+'>'+h(p.n)+' ('+inr(p.pr)+', '+p.q+' left)</option>'}).join("")+'</select><select id="sm" aria-label="Buyer"><option value="">Walk-in</option>'+act.map(function(m){return'<option value="'+m.id+'">'+h(m.name)+'</option>'}).join("")+'</select><button class="btn" data-a="sell">Record sale</button></div></div><div class="panel scroll"><table><thead><tr><th>Item</th><th>Price</th><th>In stock</th><th></th></tr></thead><tbody>'+S.pr.map(function(p){return'<tr><td>'+h(p.n)+'</td><td>'+inr(p.pr)+'</td><td>'+(p.q>5?p.q:'<span class="pill" style="--c:var(--red)">'+p.q+' left</span>')+'</td><td class="act"><button class="btn sm alt" data-a="restock" data-id="'+p.id+'">Add 10 stock</button></td></tr>'}).join("")+'</tbody></table></div>'}
+function render(){
+  document.getElementById("tabs").innerHTML=TABS.map(function(x){return'<button role="tab" aria-selected="'+(tab===x[0])+'" style="--c:'+x[2]+'" data-a="tab" data-id="'+x[0]+'">'+x[1]+'</button>'}).join("");
+  document.getElementById("view").innerHTML=({dash:dash,mem:members,cls:classes,lead:leads,shop:shop,pay:payments})[tab]();
+  var f=document.getElementById("flt");if(f)f.value=flt;
+}
+function openForm(m,ld){
+  var d=document.getElementById("dlg");
+  d.innerHTML='<h3>'+(m?"Edit member":"Add member")+'</h3><label for="fn">Full name</label><input id="fn" value="'+(m?h(m.name):ld?h(ld.name):"")+'"><label for="fp">Phone</label><input id="fp" value="'+(m?h(m.phone):ld?h(ld.phone):"")+'">'+(m?"":'<label for="fl">Plan</label><select id="fl">'+Object.keys(PL).map(function(k){return'<option value="'+k+'">'+PL[k].n+' ('+inr(PL[k].p)+')</option>'}).join("")+'</select>')+'<p id="ferr" style="color:var(--red);min-height:1.4em;margin:8px 0 0"></p><div class="dlgbtns"><button class="btn alt" data-a="close">Cancel</button><button class="btn" data-a="'+(m?"saveedit":"savenew")+'" data-id="'+(m?m.id:ld?ld.id:"")+'">'+(m?"Save changes":"Add member")+'</button></div>';
+  d.showModal();
+}
+document.addEventListener("input",function(e){
+  if(e.target.id==="q"){q=e.target.value;document.getElementById("tb").innerHTML=rows()}
+});
+document.addEventListener("change",function(e){if(e.target.id==="flt"){flt=e.target.value;document.getElementById("tb").innerHTML=rows()}});
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-a]");if(!b)return;
+  var a=b.dataset.a,id=b.dataset.id,m=id?mem(id):null,c;
+  if(a!=="del"&&a!=="delcls")armed=null;
+  if(a==="tab"){tab=id;say("")}
+  else if(a==="reset"){S=seed();say("Demo data restored.")}
+  else if(a==="new")return openForm();
+  else if(a==="edit")return openForm(m);
+  else if(a==="close")return document.getElementById("dlg").close();
+  else if(a==="savenew"||a==="saveedit"){
+    var n=document.getElementById("fn").value.trim(),p=document.getElementById("fp").value.trim();
+    if(!n){document.getElementById("ferr").textContent="Enter the member’s name.";return}
+    if(a==="saveedit"){m.name=n;m.phone=p;say("Saved changes for "+n+".")}
+    else{var pl=document.getElementById("fl").value,nm={id:"m"+uid(),name:n,phone:p,plan:pl,start:today(),end:add(today(),PL[pl].d),inside:false};S.m.push(nm);pay(nm);S.l=S.l.filter(function(x){return x.id!==id});note("Added "+n+" ("+PL[pl].n+").");say(n+" added. Payment of "+inr(PL[pl].p)+" recorded.")}
+    document.getElementById("dlg").close();
+  }
+  else if(a==="toggle"){
+    if(!m.inside){if(m.end<today()){say(m.name+"’s membership expired on "+m.end+". Renew before check-in.");return}if(inside()>=CAP){say("Floor is full ("+CAP+").");return}}
+    m.inside=!m.inside;note(m.name+(m.inside?" checked in.":" checked out."));say(m.name+(m.inside?" is inside.":" has left."));
+  }
+  else if(a==="renew")renew(m);
+  else if(a==="remind"){note("Reminder queued for "+m.name+".");say("Demo reminder for "+m.name+" ("+m.phone+"): Hi "+m.name.split(" ")[0]+", your membership ends on "+m.end+". Renew at the desk to keep your access. (Nothing is actually sent.)")}
+  else if(a==="addlead"){var ln=document.getElementById("ln").value.trim();if(!ln){say("Enter the lead’s name.");return}S.l.push({id:"l"+uid(),name:ln,phone:document.getElementById("lp").value.trim(),st:"new"});note("New lead: "+ln+".");say(ln+" added to new enquiries.")}
+  else if(a==="trial"){S.l.forEach(function(x){if(x.id===id){x.st="trial";say(x.name+" moved to trial booked.")}})}
+  else if(a==="dellead"){S.l=S.l.filter(function(x){return x.id!==id});say("Lead removed.")}
+  else if(a==="conv")return openForm(null,S.l.filter(function(x){return x.id===id})[0]);
+  else if(a==="sell"){var pr=S.pr.filter(function(x){return x.id===document.getElementById("sp").value})[0],bm=document.getElementById("sm").value;if(!pr||pr.q<1){say("That item is out of stock.");return}pr.q--;S.p.push({id:uid(),mid:bm,amt:pr.pr,date:today(),plan:"Shop: "+pr.n});note("Sold "+pr.n+".");say("Sold "+pr.n+" for "+inr(pr.pr)+(bm?" to "+mem(bm).name:" (walk-in)")+".")}
+  else if(a==="restock"){S.pr.forEach(function(x){if(x.id===id){x.q+=10;say(x.n+" restocked. "+x.q+" in stock.")}})}
+  else if(a==="del"){if(armed!==id){armed=id;say("Click Delete again to remove "+m.name+".")}else{S.m=S.m.filter(function(x){return x.id!==id});S.c.forEach(function(c){c.b=c.b.filter(function(x){return x!==id})});note("Removed "+m.name+".");say(m.name+" removed.");armed=null}}
+  else if(a==="addcls"){
+    var t=document.getElementById("ct").value.trim(),tm=document.getElementById("ctm").value.trim(),cp=parseInt(document.getElementById("cc").value,10);
+    if(!t||!tm||!(cp>0)){say("Enter a class name, a time and a capacity above 0.");return}
+    S.c.push({id:"c"+uid(),t:t,time:tm,cap:cp,b:[],col:["var(--red)","var(--blue)","var(--yellow)","var(--green)"][S.c.length%4]});say(t+" added.");
+  }
+  else if(a==="book"){
+    c=S.c.filter(function(x){return x.id===b.dataset.c})[0];var sid=document.getElementById("s"+c.id).value;
+    if(!sid){say("No active member available to book.");return}
+    if(c.b.length>=c.cap){say(c.t+" is full.");return}
+    c.b.push(sid);note(mem(sid).name+" booked into "+c.t+".");say(mem(sid).name+" booked into "+c.t+".");
+  }
+  else if(a==="unbook"){c=S.c.filter(function(x){return x.id===b.dataset.c})[0];c.b=c.b.filter(function(x){return x!==id});say("Booking cancelled.")}
+  else if(a==="delcls"){var cid=b.dataset.c;if(armed!==cid){armed=cid;say("Click again to remove this class.")}else{S.c=S.c.filter(function(x){return x.id!==cid});armed=null;say("Class removed.")}}
+  save();render();
+});
+S=load();render();
+})();
+</script>
+</body>
+</html>
